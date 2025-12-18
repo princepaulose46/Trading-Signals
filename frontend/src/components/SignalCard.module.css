@@ -1,0 +1,118 @@
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    border-color: #444;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.buy .card::before {
+    background: var(--accent-buy);
+    box-shadow: 0 0 10px var(--accent-buy);
+}
+
+.sell .card::before {
+    background: var(--accent-sell);
+    box-shadow: 0 0 10px var(--accent-sell);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.symbol {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.buy .badge {
+    background: rgba(0, 230, 118, 0.15);
+    color: var(--accent-buy);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.sell .badge {
+    background: rgba(255, 23, 68, 0.15);
+    color: var(--accent-sell);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+.price-row {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.price-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.value {
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'Roboto Mono', monospace; /* Monospace for numbers */
+}
+
+.meta {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.7;
+}
